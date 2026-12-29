@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Gavit, robotics and mechanical design</title>
+<meta name="description" content="Portfolio of Yash Gavit, mechanical engineer in Pune: snake, biped and quadruped robots, publications and competitions.">
+<meta property="og:title" content="Yash Gavit, robotics and mechanical design">
+<meta property="og:image" content="https://ysahx000.github.io/yashgavit-portfolio/assets/heavy-1.webp">
+<meta name="theme-color" content="#0e4a43">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e4a43'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ff7a1a' stroke-width='6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,500..900&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<style>
+:root{--mat:#0e4a43;--deep:#08332e;--line:#cfeedd;--print:#e2f0b6;--paper:#f8faf3;--ink:#0b2622;--soft:#47625c;--hot:#ff7a1a;
+--shadow:0 2px 3px #0003,0 22px 34px -12px #00140f99;--wide:"Anybody","Arial Black",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:2rem;background:var(--mat)}
+body{font:400 1.0625rem/1.55 "Schibsted Grotesk",system-ui,sans-serif;color:var(--paper);overflow-x:clip;
+background:
+linear-gradient(#cfeedd2e 1px,#0000 1px) 0 0/100% 160px,linear-gradient(90deg,#cfeedd2e 1px,#0000 1px) 50% 0/160px 100%,
+linear-gradient(#cfeedd12 1px,#0000 1px) 0 0/100% 32px,linear-gradient(90deg,#cfeedd12 1px,#0000 1px) 50% 0/32px 100%,var(--mat)}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;z-index:30;background:var(--paper);color:var(--ink);padding:.6rem 1rem}
+h1,h2,h3{font-family:var(--wide);font-stretch:125%;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.6rem,8.5vw,7rem);font-weight:850;font-stretch:150%;letter-spacing:-.035em;color:var(--print);margin-bottom:clamp(2rem,5vw,4rem)}
+h3{font-size:1.25rem;font-weight:750}
+section{max-width:1320px;margin:auto;padding:clamp(4.5rem,11vw,9rem) clamp(1rem,4vw,3rem) 0}
+
+/* everything hovers: `translate` bobs, so transform and scale stay free for drag and hover */
+.float{animation:bob var(--d,6s) var(--o,0s) ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -7px}to{translate:0 7px}}
+.float:hover,.float:focus-within{animation-play-state:paused}
+
+nav{position:fixed;z-index:20;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;gap:.15rem;padding:.35rem;border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font-weight:600;font-size:.95rem}
+nav a{padding:.6rem 1.05rem;border-radius:99px;text-decoration:none}
+nav a:hover{background:#dfe9dc}nav .hot{background:var(--hot)}nav .hot:hover{background:#ff9347}
+
+header{position:relative;height:100svh;min-height:620px;max-height:1100px;max-width:1500px;margin:auto}
+h1{position:absolute;inset:11% 0 auto clamp(1rem,4vw,3rem);font-size:clamp(4rem,min(14.6vw,22.5svh),14rem);font-weight:900;font-stretch:150%;line-height:.86;letter-spacing:-.055em;color:var(--print);user-select:none}
+h1 span{display:block}
+.cut{position:absolute;transform:translate(calc(var(--x,0)*1px + var(--px,0)*1px),calc(var(--y,0)*1px + var(--py,0)*1px));cursor:grab;touch-action:pan-y;-webkit-user-drag:none}
+.cut:active{cursor:grabbing}
+.cut .float{display:block}
+.cut img{filter:drop-shadow(0 34px 20px #00140fa6);pointer-events:none;transition:scale .3s}
+.cut:hover img{scale:1.04}
+.biped{right:3%;top:4%;height:88%;aspect-ratio:403/897}.biped .float,.biped img{height:100%;width:auto;max-width:none}
+.minidrive{width:min(33vw,480px);left:36%;bottom:5%}
+.snake{width:min(19vw,280px);left:52%;top:-7%;rotate:-58deg}
+.quad{width:min(16vw,230px);right:33%;top:46%}
+.intro{position:absolute;left:clamp(1rem,4vw,3rem);bottom:14%;max-width:25rem;font-size:1.2rem;line-height:1.45}
+.hint{margin-top:.8rem;font-size:1rem;color:var(--line)}
+
+.mat{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,2.6vw,2.4rem);align-items:start;grid-auto-flow:dense}
+.mat>li{grid-column:span 3}.mat>.wide{grid-column:span 5}.mat>.tall{grid-column:span 4;grid-row:span 2}
+.mat>li:nth-child(even){margin-top:2.4rem}
+.part{display:block;width:100%;background:var(--paper);color:var(--ink);padding:.5rem;border-radius:6px;box-shadow:var(--shadow);transition:scale .25s,box-shadow .25s}
+.part:hover{scale:1.03;box-shadow:0 2px 3px #0003,0 40px 50px -14px #00140fcc}
+.part img{width:100%;border-radius:3px;aspect-ratio:1;object-fit:cover}.wide img{aspect-ratio:3/2}.tall img{aspect-ratio:1/2}
+.cap{display:block;padding:.7rem .4rem .4rem;line-height:1.35}.cap b{display:block;font:750 1.1rem/1.2 var(--wide);font-stretch:112%;margin-bottom:.25rem}.cap span{color:var(--soft)}
+
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:clamp(1.2rem,2.2vw,1.9rem)}
+.when{color:var(--soft);margin:.35rem 0 .8rem}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.me{display:flex;gap:1.1rem;align-items:center}.me img{width:92px;height:92px;object-fit:cover;object-position:50% 20%;border-radius:50%}.me .when{margin-bottom:0}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.6rem);margin-top:clamp(2.4rem,5vw,4rem)}
+.kit h3{color:var(--print);margin-bottom:.4rem}
+
+.pubs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,2.6vw,2.2rem)}.pubs li:nth-child(even){margin-top:3rem}
+.paper{display:flex;flex-direction:column;gap:.7rem;height:100%;background:var(--paper);color:var(--ink);padding:1.1rem;border-radius:3px;box-shadow:var(--shadow);text-decoration:none;transition:scale .25s}
+.paper:hover{scale:1.03}.paper:hover b{text-decoration:underline}.paper b{line-height:1.3;font-weight:650;overflow-wrap:break-word}.paper span{color:var(--soft);margin-top:auto}
+.paper img{width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}
+
+.arena{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,2.6vw,2.2rem);align-items:start}
+.arena figure{grid-column:span 5;padding:.5rem}.arena .small{grid-column:span 3}.arena .mid{grid-column:span 6}
+.arena figure img{width:100%;border-radius:3px}figcaption{padding:.55rem .3rem .2rem;color:var(--soft);line-height:1.3}
+.tokens{grid-column:span 7;display:flex;flex-wrap:wrap;gap:1.1rem}
+.token{background:var(--deep);border-radius:14px;padding:1rem 1.2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;flex:1 1 15rem}
+.token strong{grid-row:span 2;font:850 1.7rem/1 var(--wide);font-stretch:125%;color:var(--print)}.token b{line-height:1.25}.token span{color:var(--line);font-size:.97rem;line-height:1.3}
+.gold{background:var(--hot);color:var(--ink)}.gold strong,.gold span{color:var(--ink)}
+.also{margin-top:2rem;color:var(--line)}
+
+#contact{padding-bottom:9rem;text-align:center}
+#contact h2{margin-bottom:2rem;font-size:clamp(1.9rem,8.5vw,7rem)}
+.go{display:inline-block;background:var(--hot);color:var(--ink);font:750 1.25rem/1 var(--wide);font-stretch:115%;padding:1.2rem 1.9rem;border-radius:99px;text-decoration:none;box-shadow:var(--shadow);transition:scale .25s}.go:hover{scale:1.05}
+.links{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.8rem}.links a{padding:.5rem 0}
+
+dialog{margin:auto;width:min(1080px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);border:0;border-radius:8px;padding:clamp(1.2rem,3vw,2.2rem);background:var(--paper);color:var(--ink);box-shadow:0 50px 90px #000a}
+dialog::backdrop{background:#04201ccc}
+dialog h3{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:850;margin-bottom:.8rem;padding-right:6rem}
+.info p{max-width:64ch}.info p+p{margin-top:.6rem;font-weight:600}
+.close{position:absolute;right:1.2rem;top:1.2rem;background:var(--ink);color:var(--paper);padding:.6rem 1.1rem;border-radius:99px;font-weight:600}
+.shots{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;margin-top:1.4rem;padding-bottom:.8rem}
+.shots figure{flex:none;scroll-snap-align:start;max-width:88%}.shots img{height:min(52dvh,460px);width:auto;max-width:100%;object-fit:contain;border-radius:4px;background:#e6ece2}
+[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1)}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+
+@media (max-width:900px){
+.mat>li,.mat>.wide,.mat>.tall{grid-column:span 6;grid-row:auto}.mat>.wide{grid-column:span 12}.tall img{aspect-ratio:1/1.5;object-position:50% 15%}.shots figure{max-width:none}.shots img{width:min(74vw,460px);height:auto;max-height:56dvh}
+.jobs,.kit{grid-template-columns:1fr}.pubs{grid-template-columns:1fr 1fr}
+.arena figure,.arena .mid,.tokens{grid-column:span 12}.arena .small{grid-column:span 6}
+h1{top:7%;font-size:19.5vw}.intro{bottom:6.5rem;max-width:min(21rem,62vw);font-size:1.08rem}
+.biped{right:2%;top:calc(7% + 37vw);height:50%}.snake{width:30vw;left:10%;top:calc(7% + 41vw)}.minidrive{width:44vw;left:3%;bottom:auto;top:52%}.quad{display:none}
+}
+@media (max-width:480px){nav{font-size:.84rem;gap:0;padding:.3rem}nav a{padding:.65rem .55rem}.pubs{gap:.9rem}.paper{padding:.8rem;font-size:.95rem}.paper img{height:100px}.cap{font-size:.95rem}.cap b{font-size:1rem}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#robots">Skip to robots</a>
+<nav aria-label="Sections"><a href="#robots">Robots</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#contests">Contests</a><a href="#contact" class="hot">Contact</a></nav>
+
+<header id="top">
+<h1><span>Yash</span> <span>Gavit</span></h1>
+<button class="cut snake" data-open="snake-sim" data-z="14" aria-label="Snake simulation: open details"><span class="float" style="--d:5.0s;--o:-0.0s"><img src="assets/cut-snake.webp" width="576" height="604" alt=""></span></button><button class="cut quad" data-open="quad-sim" data-z="-10" aria-label="Quadruped simulation: open details"><span class="float" style="--d:7.8s;--o:-2.6s"><img src="assets/cut-quad.webp" width="449" height="329" alt=""></span></button><button class="cut minidrive" data-open="mini-drive" data-z="22" aria-label="Mini differential drive: open details"><span class="float" style="--d:7.1s;--o:-5.2s"><img src="assets/cut-minidrive.webp" width="900" height="579" alt=""></span></button><button class="cut biped" data-open="biped" data-z="-26" aria-label="Biped robot: open details"><span class="float" style="--d:6.4s;--o:-1.8s"><img src="assets/cut-biped.webp" width="403" height="897" alt=""></span></button>
+<div class="intro"><p>Mechanical engineer in Pune. I design and build robots, and I work at Unbox Robotics.</p>
+<p class="hint">Pick up a robot and move it. Click one to see how it was made.</p></div>
+</header>
+
+<main>
+<section id="robots"><h2>Robots</h2><ul class="mat">
+<li class="float tall" style="--d:5.0s;--o:-0.0s"><button class="part" data-open="biped"><img src="assets/biped-2.webp" width="505" height="1100" alt="" loading=lazy><span class="cap"><b>Biped robot</b><span>Belt and pulley drive. Built, not walking yet.</span></span></button></li>
+<li class="float wide" style="--d:6.4s;--o:-1.3s"><button class="part" data-open="snake-v2"><img src="assets/snake2-1.webp" width="1100" height="1100" alt="" loading=lazy><span class="cap"><b>Snake robot V2</b><span>Hexagonal sheet-metal segments that grip by friction.</span></span></button></li>
+<li class="float wide" style="--d:7.8s;--o:-2.6s"><button class="part" data-open="heavy-drive"><img src="assets/heavy-1.webp" width="1100" height="827" alt="" loading=lazy><span class="cap"><b>Heavy differential drive</b><span>Four-wheeler designed for loads up to 30 kg. Four prototypes.</span></span></button></li>
+<li class="float wide" style="--d:5.7s;--o:-3.9s"><button class="part" data-open="quadruped"><img src="assets/quad-1.webp" width="1100" height="618" alt="" loading=lazy><span class="cap"><b>5-bar linkage quadruped</b><span>Eight servos, MATLAB gait, runs untethered.</span></span></button></li>
+<li class="float " style="--d:7.1s;--o:-5.2s"><button class="part" data-open="mini-snake"><img src="assets/mini-1.webp" width="1071" height="720" alt="" loading=lazy><span class="cap"><b>Mini snake robot</b><span>40 cm long, six joints, moves in 3D.</span></span></button></li>
+<li class="float " style="--d:5.0s;--o:-0.5s"><button class="part" data-open="mini-drive"><img src="assets/mdd-1.webp" width="810" height="608" alt="" loading=lazy><span class="cap"><b>Mini differential drive</b><span>The small, 3D-printed sibling of the heavy drive.</span></span></button></li>
+<li class="float " style="--d:6.4s;--o:-1.8s"><button class="part" data-open="plant"><img src="assets/plant-1.webp" width="912" height="720" alt="" loading=lazy><span class="cap"><b>Plant incubator</b><span>A closed growth chamber with grow light and fan.</span></span></button></li>
+<li class="float " style="--d:7.8s;--o:-3.1s"><button class="part" data-open="arm"><img src="assets/arm.webp" width="678" height="678" alt="" loading=lazy><span class="cap"><b>Gesture-controlled arm</b><span>Three degrees of freedom, steered by hand.</span></span></button></li>
+<li class="float wide" style="--d:5.7s;--o:-4.4s"><button class="part" data-open="snake-v1"><img src="assets/snake1-1.webp" width="1100" height="378" alt="" loading=lazy><span class="cap"><b>Snake robot V1</b><span>The first snake, taken from CAD to testing.</span></span></button></li>
+<li class="float " style="--d:7.1s;--o:-5.7s"><button class="part" data-open="rope"><img src="assets/rope.webp" width="716" height="716" alt="" loading=lazy><span class="cap"><b>Rope climbing mechanism</b><span>A geared climber, drawn up in full.</span></span></button></li>
+<li class="float " style="--d:5.0s;--o:-1.0s"><button class="part" data-open="quad-sim"><img src="assets/quadsim.webp" width="455" height="455" alt="" loading=lazy><span class="cap"><b>Quadruped simulation</b><span>Gait study in MATLAB.</span></span></button></li>
+<li class="float " style="--d:6.4s;--o:-2.3s"><button class="part" data-open="snake-sim"><img src="assets/snakesim.webp" width="733" height="733" alt="" loading=lazy><span class="cap"><b>Snake simulation</b><span>Gait study in MATLAB.</span></span></button></li>
+<li class="float " style="--d:7.8s;--o:-3.6s"><button class="part" data-open="mecanum"><img src="assets/mecanum.webp" width="158" height="158" alt="" loading=lazy><span class="cap"><b>Mecanum base</b><span>Omnidirectional drive in MATLAB.</span></span></button></li>
+</ul></section>
+
+<section id="work"><h2>Work</h2>
+<div class="jobs">
+<article class="float sheet" style="--d:7.8s;--o:-2.6s"><h3>Unbox Robotics</h3><p class="when">December 2024 to now</p><p>Currently working here as a Solution Design Engineer.</p></article>
+<article class="float sheet" style="--d:5.0s;--o:-0.5s"><h3>ARDE, DRDO</h3><p class="when">Project intern, February to June 2024</p><p>Built a dynamic model of a turret gun system and joined the maths model to the CAD in MATLAB Simscape.</p></article>
+<article class="float sheet" style="--d:5.7s;--o:-4.4s"><h3>AGMOVE Robotics</h3><p class="when">Mechanical intern, December 2023 to February 2024</p><p>Designed a custom mechanism: gearbox, shafts, powertrain, sheet-metal enclosure and 3D-printed parts. Wrote the documentation and post-test analysis.</p></article>
+<article class="float sheet me" style="--d:6.4s;--o:-2.3s"><img src="assets/me.webp" width="800" height="719" alt="Yash Gavit" loading=lazy><div><h3>COEP Technological University</h3><p class="when">B.Tech Mechanical, 2021 to 2025</p></div></article>
+</div>
+<div class="kit"><div class="float" style="--d:6.4s;--o:-1.3s"><h3>Fabrication</h3><p>Metal enclosures, flanges and couplings, fixtures, machined parts, 3D-printed parts, injection-moulded plastic</p></div>
+<div class="float" style="--d:7.1s;--o:-5.2s"><h3>Design</h3><p>SolidWorks, Solid Edge, Fusion 360, CATIA, Onshape, AutoCAD, Ansys</p></div>
+<div class="float" style="--d:7.8s;--o:-3.1s"><h3>Model and code</h3><p>MATLAB, Simulink, Simscape, MuJoCo, Python, C/C++</p></div></div>
+</section>
+
+<section id="papers"><h2>Papers</h2><ul class="pubs"><li class="float" style="--d:5.7s;--o:-3.9s"><a class="paper" href="https://doi.org/10.1109/icmerr64601.2025.10949942" target="_blank" rel="noopener"><img src="assets/pub-serp.webp" width="249" height="249" alt="" loading=lazy><b>Design and Kino-dynamic Modeling of SERP: A Modular Snake Robot</b><span>IEEE, ICMERR 2025</span></a></li><li class="float" style="--d:7.1s;--o:-5.2s"><a class="paper" href="https://doi.org/10.1109/punecon63413.2024.10895147" target="_blank" rel="noopener"><img src="assets/pub-drone.webp" width="283" height="283" alt="" loading=lazy><b>Advanced Drone Navigation and Landing with Multi-Algorithm Integration for Parrot MiniDrone</b><span>IEEE, PuneCon 2024</span></a></li><li class="float" style="--d:5.0s;--o:-0.5s"><a class="paper" href="https://ijirt.org/publishedpaper/IJIRT167610_PAPER.pdf" target="_blank" rel="noopener"><img src="assets/pub-agri.webp" width="142" height="142" alt="" loading=lazy><b>Design of an Agricultural Robotic System for Farm Coverage</b><span>IJIRT, September 2024</span></a></li><li class="float" style="--d:6.4s;--o:-1.8s"><a class="paper" href="https://www.irjet.net/archives/V11/i5/IRJET-V11I596.pdf" target="_blank" rel="noopener"><img src="assets/pub-piezo.webp" width="269" height="269" alt="" loading=lazy><b>Electricity Generation from Modular Piezoelement Array in Vehicle Tire</b><span>IRJET, May 2024</span></a></li></ul></section>
+
+<section id="contests"><h2>Contests</h2>
+<div class="arena"><figure class="float sheet" style="--d:5.7s;--o:-3.9s"><img src="assets/robocon24.webp" width="506" height="506" alt="Competition robot with mecanum wheels on the Robocon 2024 field" loading=lazy><figcaption>DD-Robocon 2024</figcaption></figure>
+<ul class="tokens"><li class="float token gold" style="--d:6.4s;--o:-1.3s"><strong>1st</strong><b>MindSpark 2023</b><span>Virtual Robotics</span></li><li class="float token gold" style="--d:7.8s;--o:-2.6s"><strong>1st</strong><b>MindSpark 2022</b><span>Fusion ID</span></li><li class="float token gold" style="--d:5.7s;--o:-3.9s"><strong>1st</strong><b>MathWorks Modeling Award</b><span>DD-Robocon 2024</span></li><li class="float token " style="--d:7.1s;--o:-5.2s"><strong>2nd</strong><b>MathWorks Modeling Award</b><span>DD-Robocon 2023, runner-up</span></li><li class="float token " style="--d:5.0s;--o:-0.5s"><strong>2nd</strong><b>MindSpark 2023</b><span>Ideathon</span></li><li class="float token " style="--d:6.4s;--o:-1.8s"><strong>5th</strong><b>DD-Robocon 2023</b><span>National robotics contest</span></li><li class="float token " style="--d:7.8s;--o:-3.1s"><strong>8th</strong><b>DD-Robocon 2024</b><span>National robotics contest</span></li></ul>
+<figure class="float sheet small" style="--d:6.4s;--o:-1.8s"><img src="assets/robocon23.webp" width="249" height="249" alt="Team photos and robots at Robocon 2023" loading=lazy><figcaption>DD-Robocon 2023</figcaption></figure>
+<figure class="float sheet mid" style="--d:7.1s;--o:-5.7s"><img src="assets/minidrone.webp" width="852" height="615" alt="Minidrone flight simulation in Simulink" loading=lazy><figcaption>MathWorks Minidrone Competition</figcaption></figure>
+<figure class="float sheet small" style="--d:7.8s;--o:-3.6s"><img src="assets/eyrc.webp" width="209" height="209" alt="Overhead camera view tracking three robots" loading=lazy><figcaption>e-Yantra Robotics Competition, Hologlyph Bots</figcaption></figure>
+</div><p class="also">Also entered DD-Robocon 2025.</p></section>
+
+<section id="contact"><h2>Got something to&nbsp;build?</h2>
+<p><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSfaRA0dQayEMm259RaDwAW7QfFmMAe0NQM2fchwlmSR9cwHEA/viewform" target="_blank" rel="noopener">Send a work request</a></p>
+<p class="links"><a href="mailto:yashgavit2002@gmail.com">yashgavit2002@gmail.com</a><a href="https://www.linkedin.com/in/yash-gavit-2ab657229/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@xtreme6697" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ysah_gavit/" target="_blank" rel="noopener">Instagram</a></p>
+</section>
+</main>
+
+<dialog id="biped" aria-labelledby="biped-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="biped-t">Biped robot</h3><p>A two-legged robot with a two-stage belt and pulley reduction at the joints. Standing and walking are simulated in MATLAB. The hardware is built; it is not walking yet. Started December 2024.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Biped robot photos"><figure><img src="assets/biped-1.webp" width="922" height="926" alt="Full assembly" loading=lazy><figcaption>Full assembly</figcaption></figure><figure><img src="assets/biped-2.webp" width="505" height="1100" alt="Standing in the workshop" loading=lazy><figcaption>Standing in the workshop</figcaption></figure><figure><img src="assets/biped-3.webp" width="445" height="971" alt="Side view with motors and wiring" loading=lazy><figcaption>Side view with motors and wiring</figcaption></figure><figure><img src="assets/biped-4.webp" width="317" height="1100" alt="Leg link opened up" loading=lazy><figcaption>Leg link opened up</figcaption></figure></div></dialog>
+<dialog id="snake-v2" aria-labelledby="snake-v2-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="snake-v2-t">Snake robot V2</h3><p>A sheet-metal body with a hexagonal section, shaped to control friction on different surfaces. Every segment is a separate module, so it is quick to assemble and maintain. The head and tail detach and carry communication and power. Gaits were tested in Simulink.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Snake robot V2 photos"><figure><img src="assets/snake2-1.webp" width="1100" height="1100" alt="Head module" loading=lazy><figcaption>Head module</figcaption></figure><figure><img src="assets/snake2-2.webp" width="1100" height="322" alt="Full length" loading=lazy><figcaption>Full length</figcaption></figure><figure><img src="assets/snake2-3.webp" width="581" height="581" alt="Exploded view of one segment" loading=lazy><figcaption>Exploded view of one segment</figcaption></figure><figure><img src="assets/snake2-4.webp" width="343" height="343" alt="Gait simulation" loading=lazy><figcaption>Gait simulation</figcaption></figure><figure><img src="assets/snake2-5.webp" width="770" height="689" alt="On the bench" loading=lazy><figcaption>On the bench</figcaption></figure></div></dialog>
+<dialog id="heavy-drive" aria-labelledby="heavy-drive-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="heavy-drive-t">Heavy differential drive</h3><p>A compact four-wheeled base designed to carry up to 30 kg, built by a team of two. The sheet-metal chassis has the motor clamps built in, and the wheels are sheet metal reinforced with 3D-printed parts. The design went through four prototypes and is laid out to spread the load evenly.</p><p><a href="https://www.youtube.com/watch?v=ZUxuSpxM0Gs" target="_blank" rel="noopener">Watch it on YouTube</a></p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Heavy differential drive photos"><figure><img src="assets/heavy-1.webp" width="1100" height="827" alt="Finished build" loading=lazy><figcaption>Finished build</figcaption></figure><figure><img src="assets/heavy-2.webp" width="1100" height="911" alt="On the bench" loading=lazy><figcaption>On the bench</figcaption></figure><figure><img src="assets/heavy-8.webp" width="1100" height="827" alt="Top plate" loading=lazy><figcaption>Top plate</figcaption></figure><figure><img src="assets/heavy-7.webp" width="813" height="813" alt="CAD assembly" loading=lazy><figcaption>CAD assembly</figcaption></figure><figure><img src="assets/heavy-3.webp" width="555" height="555" alt="Wheel: 3D print with sheet-metal reinforcement" loading=lazy><figcaption>Wheel: 3D print with sheet-metal reinforcement</figcaption></figure><figure><img src="assets/heavy-4.webp" width="634" height="634" alt="Compact layout" loading=lazy><figcaption>Compact layout</figcaption></figure><figure><img src="assets/heavy-6.webp" width="525" height="525" alt="Space for electronics and battery" loading=lazy><figcaption>Space for electronics and battery</figcaption></figure><figure><img src="assets/heavy-5.webp" width="1100" height="827" alt="Motors and wiring" loading=lazy><figcaption>Motors and wiring</figcaption></figure><figure><img src="assets/heavy-0.webp" width="1100" height="880" alt="Chassis study" loading=lazy><figcaption>Chassis study</figcaption></figure><figure><img src="assets/heavy-p1.webp" width="1100" height="1100" alt="Design prototype 1" loading=lazy><figcaption>Design prototype 1</figcaption></figure><figure><img src="assets/heavy-p2.webp" width="1100" height="1100" alt="Design prototype 2" loading=lazy><figcaption>Design prototype 2</figcaption></figure><figure><img src="assets/heavy-p3.webp" width="1100" height="1100" alt="Design prototype 3" loading=lazy><figcaption>Design prototype 3</figcaption></figure><figure><img src="assets/heavy-p4.webp" width="1100" height="1100" alt="Design prototype 4" loading=lazy><figcaption>Design prototype 4</figcaption></figure></div></dialog>
+<dialog id="quadruped" aria-labelledby="quadruped-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="quadruped-t">5-bar linkage quadruped</h3><p>Eight servos drive four 5-bar legs, controlled by an Arduino Mega with a sensor shield. The gait is generated in MATLAB. An ultrasonic sensor detects obstacles and an internal battery keeps it untethered. COEP mini-project, January to May 2024.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="5-bar linkage quadruped photos"><figure><img src="assets/quad-1.webp" width="1100" height="618" alt="Assembled robot" loading=lazy><figcaption>Assembled robot</figcaption></figure><figure><img src="assets/quad-2.webp" width="830" height="720" alt="5-bar legs" loading=lazy><figcaption>5-bar legs</figcaption></figure><figure><img src="assets/quad-3.webp" width="934" height="810" alt="Leg linkage in CAD" loading=lazy><figcaption>Leg linkage in CAD</figcaption></figure><figure><img src="assets/quad-4.webp" width="962" height="615" alt="Labelled assembly" loading=lazy><figcaption>Labelled assembly</figcaption></figure></div></dialog>
+<dialog id="mini-snake" aria-labelledby="mini-snake-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="mini-snake-t">Mini snake robot</h3><p>Six servos in series, each turning one revolute joint. Coordinating them gives 3D gaits for moving in several directions, climbing and crossing uneven ground. It is 40 cm long, with the wireless controller and battery split into their own modules. Started September 2024.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Mini snake robot photos"><figure><img src="assets/mini-1.webp" width="1071" height="720" alt="Assembled robot" loading=lazy><figcaption>Assembled robot</figcaption></figure><figure><img src="assets/mini-2.webp" width="1100" height="1100" alt="CAD design" loading=lazy><figcaption>CAD design</figcaption></figure><figure><img src="assets/mini-3.webp" width="780" height="780" alt="Gait simulation" loading=lazy><figcaption>Gait simulation</figcaption></figure><figure><img src="assets/mini-4.webp" width="720" height="720" alt="Assembly and test" loading=lazy><figcaption>Assembly and test</figcaption></figure></div></dialog>
+<dialog id="mini-drive" aria-labelledby="mini-drive-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="mini-drive-t">Mini differential drive</h3><p>A small 3D-printed counterpart to the heavy differential drive, with curved-spoke wheels and an open frame.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Mini differential drive photos"><figure><img src="assets/mdd-1.webp" width="810" height="608" alt="Printed and assembled" loading=lazy><figcaption>Printed and assembled</figcaption></figure><figure><img src="assets/mdd-2.webp" width="810" height="608" alt="Hand for scale" loading=lazy><figcaption>Hand for scale</figcaption></figure><figure><img src="assets/mdd-3.webp" width="560" height="535" alt="Wheel in CAD" loading=lazy><figcaption>Wheel in CAD</figcaption></figure><figure><img src="assets/mdd-4.webp" width="1100" height="737" alt="Full CAD assembly" loading=lazy><figcaption>Full CAD assembly</figcaption></figure></div></dialog>
+<dialog id="plant" aria-labelledby="plant-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="plant-t">Plant incubator</h3><p>A closed chamber for sprouting and growing plants, with a grow light and a circulation fan.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Plant incubator photos"><figure><img src="assets/plant-1.webp" width="912" height="720" alt="Chamber with the light on" loading=lazy><figcaption>Chamber with the light on</figcaption></figure><figure><img src="assets/plant-2.webp" width="720" height="487" alt="Seeds sprouting" loading=lazy><figcaption>Seeds sprouting</figcaption></figure><figure><img src="assets/plant-3.webp" width="720" height="487" alt="Circulation fan from above" loading=lazy><figcaption>Circulation fan from above</figcaption></figure><figure><img src="assets/plant-4.webp" width="696" height="585" alt="Outer enclosure" loading=lazy><figcaption>Outer enclosure</figcaption></figure></div></dialog>
+<dialog id="arm" aria-labelledby="arm-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="arm-t">Gesture-controlled arm</h3><p>A three-degree-of-freedom robotic arm controlled by hand gestures.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Gesture-controlled arm photos"><figure><img src="assets/arm.webp" width="678" height="678" alt="The arm on the bench" loading=lazy><figcaption>The arm on the bench</figcaption></figure></div></dialog>
+<dialog id="snake-v1" aria-labelledby="snake-v1-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="snake-v1-t">Snake robot V1</h3><p>The first snake robot in the series, taken through CAD, simulation and testing.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Snake robot V1 photos"><figure><img src="assets/snake1-1.webp" width="1100" height="378" alt="Assembled robot" loading=lazy><figcaption>Assembled robot</figcaption></figure><figure><img src="assets/snake1-2.webp" width="720" height="720" alt="Simulation" loading=lazy><figcaption>Simulation</figcaption></figure></div></dialog>
+<dialog id="rope" aria-labelledby="rope-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="rope-t">Rope climbing mechanism</h3><p>A gear-driven mechanism for climbing a rope, documented with an isometric assembly drawing.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Rope climbing mechanism photos"><figure><img src="assets/rope.webp" width="716" height="716" alt="Isometric drawing" loading=lazy><figcaption>Isometric drawing</figcaption></figure></div></dialog>
+<dialog id="quad-sim" aria-labelledby="quad-sim-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="quad-sim-t">Quadruped simulation</h3><p>Motion and gait simulation of a quadruped in MATLAB.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Quadruped simulation photos"><figure><img src="assets/quadsim.webp" width="455" height="455" alt="Simulation model" loading=lazy><figcaption>Simulation model</figcaption></figure></div></dialog>
+<dialog id="snake-sim" aria-labelledby="snake-sim-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="snake-sim-t">Snake simulation</h3><p>Motion and gait simulation of a snake robot in MATLAB.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Snake simulation photos"><figure><img src="assets/snakesim.webp" width="733" height="733" alt="Simulation model" loading=lazy><figcaption>Simulation model</figcaption></figure></div></dialog>
+<dialog id="mecanum" aria-labelledby="mecanum-t"><form method="dialog"><button class="close">Close</button></form>
+<div class="info"><h3 id="mecanum-t">Mecanum base</h3><p>A mecanum-wheel mobile base simulated in MATLAB.</p></div>
+<div class="shots" tabindex="0" role="group" aria-label="Mecanum base photos"><figure><img src="assets/mecanum.webp" width="158" height="158" alt="Simulation model" loading=lazy><figcaption>Simulation model</figcaption></figure></div></dialog>
+<script>
+let dragged = false;
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  if (!dragged) document.getElementById(b.dataset.open).showModal();
+  dragged = false;
+}));
+// a click on the dialog element itself (not its content) is either padding or the backdrop
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+  const r = d.getBoundingClientRect();
+  if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+}));
+
+const cuts = [...document.querySelectorAll('.cut')];
+const set = (el, k, v) => el.style.setProperty(k, v);
+// drag robots around with a mouse or pen; touch keeps normal scrolling
+cuts.forEach(el => {
+  let start, x = 0, y = 0;
+  el.addEventListener('pointerdown', e => {
+    dragged = false;
+    if (e.pointerType === 'touch' || e.button) return;
+    start = [e.clientX - x, e.clientY - y, e.clientX, e.clientY];
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!start) return;
+    if (Math.hypot(e.clientX - start[2], e.clientY - start[3]) > 6) dragged = true;
+    if (!dragged) return;
+    set(el, '--x', x = e.clientX - start[0]); set(el, '--y', y = e.clientY - start[1]);
+  });
+  ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, () => { start = null; }));
+});
+// the whole bench shifts slightly with the pointer
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)
+  document.getElementById('top').addEventListener('pointermove', e => {
+    if (e.buttons) return;
+    cuts.forEach(el => {
+      set(el, '--px', (e.clientX / innerWidth - .5) * el.dataset.z);
+      set(el, '--py', (e.clientY / innerHeight - .5) * el.dataset.z);
+    });
+  });
+</script>
+</body>
+</html>
